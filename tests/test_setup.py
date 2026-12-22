@@ -29,3 +29,14 @@ def test_get_embeddings_standard(mock_create):
   assert np.allclose(norms, 1.0, atol=1e-6)
 
   mock_create.assert_called_once_with(model=EMBED_MODEL, input=texts)
+
+
+@patch("rag_test.setup.client.embeddings.create")
+def test_get_embeddings_empty_list(mock_create):
+  texts = []
+  result = get_embeddings(texts)
+
+  assert isinstance(result, np.ndarray)
+  assert result.size == 0
+  assert result.dtype == np.float32
+  assert result.shape == (0,)
