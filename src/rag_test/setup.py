@@ -6,7 +6,7 @@ import numpy as np
 from openai import OpenAI, APIConnectionError, APIStatusError, RateLimitError
 from pgvector.psycopg import register_vector
 
-DB_URL = "postgresql://postgres:postgres@localhost:5432/rag_db"
+DB_URL = "postgresql://login:password@localhost:5432/rag_db"
 
 # 1. Initialize client
 client = OpenAI(
